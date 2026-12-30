@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+*.log
+run_status.json
+outputs/
+cache/
+*.mp4
+*.m4a
+*.wav

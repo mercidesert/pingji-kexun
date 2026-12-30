@@ -1,0 +1,2 @@
+# Only needed when cv2 is absent. Install in a separate app environment.
+opencv-python>=4.8,<5

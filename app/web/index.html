@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>乒迹可循 · AI落点分析与训练复盘</title><meta name="description" content="乒迹可循——面向乒乓球爱好者的AI落点分析与训练复盘助手"><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script></head>
+<body>
+<header class="topbar"><a class="brand" href="/" aria-label="乒迹可循训练复盘首页"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 9h18v13H7zM16 9v13M4 16h24" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="6" r="3" fill="currentColor"/></svg></span><span>乒迹可循<span class="brand-sub">训练复盘</span></span></a><span class="header-note">乒乓球 · AI 运动生活</span><span class="local-badge" id="appMode">本地应用 · 训练复盘</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">TABLE TENNIS REVIEW</p><h1>看清落点，回看每一次触台。</h1><p class="intro-copy">导入训练视频，圈定练习目标，让落点记录帮你复盘。</p></div><div class="intro-side"><span class="mini-label">你的训练，由数据回看</span><span class="mini-note">视频分析 / 目标区统计 / 事件回放</span></div></section>
+<section class="source-panel" aria-label="视频与分析设置">
+ <label class="upload-control" id="dropzone" for="videoInput"><span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 15v5h16v-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><strong id="uploadTitle">上传训练视频</strong><small>MP4 · 拖放到这里或点击选择 · 最大 1 GB</small></span><input id="videoInput" type="file" accept="video/mp4,video/quicktime,.mp4,.mov,.m4v" hidden></label>
+ <div class="source-actions"><label class="field-label" for="angle">上传视角<select id="angle"><option>0度</option><option selected>45度</option><option>90度</option></select></label><button class="button primary" id="analyze" disabled><span>开始分析</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 8 6-8 6Z" fill="currentColor"/></svg></button><button class="button quiet hidden" id="cancel">取消分析</button></div>
+ <div class="sample-line"><span>先体验C实测回放</span><button class="sample-button" data-sample="front">正面 0°</button><button class="sample-button" data-sample="diagonal">斜侧 45°</button><button class="sample-button" data-sample="side">侧面 90°</button><button class="sample-button" data-sample="recovered">补回案例 45°</button><span class="sample-explanation">示例为C的CPU实测结果，不会启动本次推理</span><label class="import-link" for="resultInput">导入已有预测<input id="resultInput" type="file" accept=".jsonl,.json" hidden></label></div>
+</section>
+<div class="notice hidden" id="notice" role="status" aria-live="polite"></div>
+<div class="workspace">
+ <section class="panel video-panel"><div class="panel-heading"><div><p class="section-kicker">训练画面</p><h2 id="videoTitle">从一段训练开始</h2></div><span class="source-badge" id="sourceBadge">等待视频</span></div>
+  <div class="video-stage" id="stage"><video id="video" preload="metadata" controls playsinline></video><canvas id="overlay" aria-label="视频落点分布与目标区域，开启框选后拖动选择目标区域"></canvas><div class="video-empty" id="videoEmpty"><svg viewBox="0 0 84 64" aria-hidden="true"><path d="M12 16h60v38H12zM42 16v38M4 36h76" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="64" cy="10" r="5" fill="currentColor"/></svg><strong>你的下一次进步，从回看开始</strong><span>上传视频，或选择上方历史示例</span></div></div>
+  <div class="video-toolbar"><div class="toolbar-left"><button class="tool-button" id="drawRegion" disabled aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v14H3zM1 6h4M15 14h4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>框选目标区</button><button class="text-button" id="clearRegion" disabled>清除</button><label class="toggle"><input type="checkbox" id="showPoints" checked><span>显示落点</span></label></div><span class="legend"><i class="dot mint"></i>目标区内<i class="dot orange"></i>目标区外</span></div>
+  <p class="canvas-hint" id="canvasHint">在画面中框选目标区域；点击任一落点，可定位对应视频时刻。</p>
+  <div class="run-strip"><span class="run-status" id="runStatus">等待选择视频</span><span id="videoMeta">—</span></div>
+  <details id="logDetails"><summary>运行状态与日志</summary><p id="capability" class="capability"></p><pre id="logs">尚未启动分析。</pre></details>
+ </section>
+ <aside class="sidebar">
+  <section class="panel stats-panel"><div class="panel-heading"><div><p class="section-kicker">落点分布</p><h2>目标区表现</h2></div><span class="outline-badge">预测统计</span></div>
+   <div class="ratio-visual"><div class="donut" id="donut"><div><strong id="ratio">—</strong><span>目标区占比</span></div></div><div class="ratio-copy"><strong id="ratioHeadline">先选择目标区域</strong><p id="ratioCopy">圈定你想练习的区域，查看预测落点在目标区内的占比。</p></div></div>
+   <div class="stat-grid"><div><span>预测落点</span><strong id="total">—<small>次</small></strong></div><div><span>目标区内</span><strong id="hits">—<small>次</small></strong></div><div><span>目标区外</span><strong id="misses">—<small>次</small></strong></div></div>
+   <p class="metric-note">占比 = 目标区内预测落点 ÷ 全部预测落点。框选基于视频画面，建议使用固定机位；镜头切换后需重新框选。不代表检测准确率或已标定球台坐标。</p>
+  </section>
+  <section class="panel events-panel"><div class="panel-heading"><div><p class="section-kicker">逐次回看</p><h2>触台事件 <span id="eventCount" class="event-count">0</span></h2></div><button class="text-button" id="replay" disabled>回看前后片段</button></div><div class="event-labels"><span>事件 / 时间</span><span>位置 / 目标区</span></div><div id="events" class="event-list"><div class="list-empty">分析完成后，落点会出现在这里。</div></div><div class="export-actions"><button id="exportCsv" class="button secondary" disabled>导出落点 CSV</button><button id="exportJson" class="icon-button" title="导出含目标区域的完整JSON报告" aria-label="导出完整JSON报告" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div></section>
+ </aside>
+</div>
+<footer><span>乒迹可循 · 让训练有迹可循</span><span id="provenance">所有统计基于预测结果，关键事件请结合原视频复核。</span></footer>
+</main><div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+</body></html>
